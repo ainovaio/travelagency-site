@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings - Flyover Travel Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Loader -->
+
+
+    <!-- Chatbot -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-icon" onclick="toggleChat()">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C6.48 2 2 6.48 2 12C2 13.75 2.5 15.37 3.35 16.74L2 22L7.26 20.65C8.63 21.5 10.25 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white"/>
+            </svg>
+        </div>
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chatbot-header">
+                <h3>Flyover Assistant</h3>
+                <button onclick="toggleChat()">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="bot-message">Hello! How can I help you plan your journey today?</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Type a message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" alt="Flyover"></a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">HOME</a></li>
+                <li><a href="bookings.html" class="nav-link active">BOOKINGS</a></li>
+                <li><a href="services.html" class="nav-link">SERVICES</a></li>
+                <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <div class="carousel">
+            <div class="carousel-item active">
+                <img src="images/carousel1.webp" alt="Destination">
+            </div>
+            <div class="carousel-item">
+                <img src="images/carousel2.webp" alt="Destination">
+            </div>
+            <div class="carousel-item">
+                <img src="images/carousel3.webp" alt="Destination">
+            </div>
+        </div>
+        <button class="carousel-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="carousel-btn next" onclick="changeSlide(1)">&#10095;</button>
+    </section>
+
+    <!-- Bookings Container -->
+    <section class="bookings-container">
+        <h2 class="bookings-title">Book Your Flight</h2>
+        
+        <!-- Booking Form -->
+        <div class="booking-card" id="bookingForm">
+            <form>
+                <div class="trip-type">
+                    <label>
+                        <input type="radio" name="trip" value="oneway" checked>
+                        <span>One Way</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="trip" value="round">
+                        <span>Round Trip</span>
+                    </label>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>From</label>
+                        <select required>
+                            <option value="">Select Country</option>
+                            <option>United States</option>
+                            <option>United Kingdom</option>
+                            <option>France</option>
+                            <option>Japan</option>
+                            <option>UAE</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>To</label>
+                        <select required>
+                            <option value="">Select Destination</option>
+                            <option>Bali, Indonesia</option>
+                            <option>Paris, France</option>
+                            <option>Tokyo, Japan</option>
+                            <option>Santorini, Greece</option>
+                            <option>Dubai, UAE</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Departure Date</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Return Date</label>
+                        <input type="date" id="returnDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Adults</label>
+                        <input type="number" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Children</label>
+                        <input type="number" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Infants</label>
+                        <input type="number" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Currency</label>
+                        <select>
+                            <option>USD ($)</option>
+                            <option>EUR (€)</option>
+                            <option>GBP (£)</option>
+                            <option>JPY (¥)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" class="next-btn" onclick="showPayment()">Next</button>
+            </form>
+        </div>
+
+        <!-- Payment Form -->
+        <div class="payment-card" id="paymentForm" style="display: none;">
+            <h3>Payment Details</h3>
+            <form>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" placeholder="John Doe">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+                <button type="button" class="proceed-btn" onclick="completeBooking()">Proceed</button>
+            </form>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                <h3>Quick Service</h3>
+                <p>Fast booking process</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-star"></i></div>
+                <h3>Best Quality</h3>
+                <p>Premium experience</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-medal"></i></div>
+                <h3>100% Satisfaction</h3>
+                <p>Money-back guarantee</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-money-check-dollar"></i></div>
+                <h3>Secure Payment</h3>
+                <p>Protected transactions</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-earth-asia"></i></div>
+                <h3>Global Coverage</h3>
+                <p>Worldwide destinations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                <h3>24/7 Support</h3>
+                <p>Always here for you</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Flyover</h3>
+                <p>Your trusted partner for unforgettable journeys around the world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="bookings.html">Bookings</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="services.html">Flight Booking</a></li>
+                    <li><a href="services.html">Hotel Reservations</a></li>
+                    <li><a href="services.html">Travel Packages</a></li>
+                    <li><a href="services.html">Tour Guides</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Flyover. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/carousel.js"></script>
+</body>
+</html>

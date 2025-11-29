@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Flyover Travel Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Loader -->
+
+
+    <!-- Chatbot -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-icon" onclick="toggleChat()">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C6.48 2 2 6.48 2 12C2 13.75 2.5 15.37 3.35 16.74L2 22L7.26 20.65C8.63 21.5 10.25 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white"/>
+            </svg>
+        </div>
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chatbot-header">
+                <h3>Flyover Assistant</h3>
+                <button onclick="toggleChat()">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="bot-message">Hello! How can I help you plan your journey today?</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Type a message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" alt="Flyover"></a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">HOME</a></li>
+                <li><a href="bookings.html" class="nav-link">BOOKINGS</a></li>
+                <li><a href="services.html" class="nav-link">SERVICES</a></li>
+                <li><a href="about.html" class="nav-link active">ABOUT</a></li>
+                <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <img src="images/about-bg.webp" class="hero-img" alt="">
+        <h1>About Flyover</h1>
+    </section>
+
+    <!-- About Container -->
+    <section class="about-container">
+        <div class="about-content">
+            <h2>Your Trusted Travel Partner</h2>
+            <p>Since 1995, Flyover has been dedicated to creating unforgettable travel experiences. We believe that travel is not just about reaching a destination, but about the journey, the memories, and the connections made along the way.</p>
+            <p>Our team of experienced travel experts works tirelessly to curate the perfect trips, ensuring every detail is taken care of so you can focus on creating memories that last a lifetime.</p>
+        </div>
+
+        <div class="counters-grid">
+            <div class="counter-card">
+                <h3 class="counter" data-target="50000">0</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="counter-card">
+                <h3 class="counter" data-target="98">0</h3>
+                <p>Success Rate %</p>
+            </div>
+            <div class="counter-card">
+                <h3 class="counter" data-target="150">0</h3>
+                <p>Destinations</p>
+            </div>
+            <div class="counter-card">
+                <h3 class="counter" data-target="28">0</h3>
+                <p>Years Experience</p>
+            </div>
+        </div>
+
+        <div class="mission-section">
+            <div class="mission-card">
+                <h3>Our Mission</h3>
+                <p>To inspire and enable people to explore the world, creating meaningful connections and unforgettable experiences across cultures and borders.</p>
+            </div>
+            <div class="mission-card">
+                <h3>Our Vision</h3>
+                <p>To be the world's most trusted travel agency, known for exceptional service, innovative solutions, and commitment to sustainable tourism.</p>
+            </div>
+            <div class="mission-card">
+                <h3>Our Values</h3>
+                <p>Excellence, integrity, customer-first approach, sustainability, and a passion for creating extraordinary travel experiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Flyover</h3>
+                <p>Your trusted partner for unforgettable journeys around the world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="bookings.html">Bookings</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="services.html">Flight Booking</a></li>
+                    <li><a href="services.html">Hotel Reservations</a></li>
+                    <li><a href="services.html">Travel Packages</a></li>
+                    <li><a href="services.html">Tour Guides</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Flyover. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

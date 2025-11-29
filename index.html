@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyover - Premium Travel Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Chatbot -->
+    <div id="chatbot" class="chatbot">
+        <div class="chatbot-icon" onclick="toggleChat()">
+            <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C6.48 2 2 6.48 2 12C2 13.75 2.5 15.37 3.35 16.74L2 22L7.26 20.65C8.63 21.5 10.25 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z" fill="white"/>
+            </svg>
+        </div>
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chatbot-header">
+                <h3>Flyover Assistant</h3>
+                <button onclick="toggleChat()">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="bot-message">Hello! How can I help you plan your journey today?</div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatInput" placeholder="Type a message...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html"><img src="images/logo.png" alt="Flyover"></a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link active">HOME</a></li>
+                <li><a href="bookings.html" class="nav-link">BOOKINGS</a></li>
+                <li><a href="services.html" class="nav-link">SERVICES</a></li>
+                <li><a href="about.html" class="nav-link">ABOUT</a></li>
+                <li><a href="contact.html" class="nav-link">CONTACT</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+<section class="hero-section">
+    <img src="images/hero-bg.webp" alt="Hero Background" class="hero-bg">
+
+    <div class="hero-content">
+        <h1 class="hero-title">Discover Your Next Adventure</h1>
+        <p class="hero-subtitle">Explore the world's most beautiful destinations with Flyover</p>
+        <a href="bookings.html"><button class="cta-button">Start Flying</button></a>
+    </div>
+</section>
+
+
+    <!-- Destinations Section -->
+    <section class="destinations-section">
+        <h2 class="section-title">Popular Destinations</h2>
+            <div class="marquee-container">
+                <div class="marquee-content" id="marqueeContent">
+                    <!-- Original cards -->
+                    <div class="destination-card">
+                        <img src="images/bali.webp" alt="Bali">
+                        <div class="card-overlay">
+                            <h3>Bali, Indonesia</h3>
+                            <p>Experience tropical paradise with stunning beaches and rich culture</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/paris.webp" alt="Paris">
+                        <div class="card-overlay">
+                            <h3>Paris, France</h3>
+                            <p>The city of love, lights, and timeless elegance</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/tokyo.webp" alt="Tokyo">
+                        <div class="card-overlay">
+                            <h3>Tokyo, Japan</h3>
+                            <p>Where ancient traditions meet futuristic innovation</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/santorini.webp" alt="Santorini">
+                        <div class="card-overlay">
+                            <h3>Santorini, Greece</h3>
+                            <p>White-washed villages overlooking azure waters</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/dubai.webp" alt="Dubai">
+                        <div class="card-overlay">
+                            <h3>Dubai, UAE</h3>
+                            <p>Luxury, desert adventures, and architectural marvels</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/newyork.webp" alt="New York">
+                        <div class="card-overlay">
+                            <h3>New York, USA</h3>
+                            <p>The city that never sleeps, full of endless possibilities</p>
+                        </div>
+                    </div>
+
+                    <!-- Duplicate cards for seamless scrolling -->
+                    <div class="destination-card">
+                        <img src="images/bali.webp" alt="Bali">
+                        <div class="card-overlay">
+                            <h3>Bali, Indonesia</h3>
+                            <p>Experience tropical paradise with stunning beaches and rich culture</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/paris.webp" alt="Paris">
+                        <div class="card-overlay">
+                            <h3>Paris, France</h3>
+                            <p>The city of love, lights, and timeless elegance</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/tokyo.webp" alt="Tokyo">
+                        <div class="card-overlay">
+                            <h3>Tokyo, Japan</h3>
+                            <p>Where ancient traditions meet futuristic innovation</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/santorini.webp" alt="Santorini">
+                        <div class="card-overlay">
+                            <h3>Santorini, Greece</h3>
+                            <p>White-washed villages overlooking azure waters</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/dubai.webp" alt="Dubai">
+                        <div class="card-overlay">
+                            <h3>Dubai, UAE</h3>
+                            <p>Luxury, desert adventures, and architectural marvels</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="images/newyork.webp" alt="New York">
+                        <div class="card-overlay">
+                            <h3>New York, USA</h3>
+                            <p>The city that never sleeps, full of endless possibilities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Section -->
+    <section class="explore-section">
+        <h2 class="section-title">Explore The World With Us</h2>
+        <div class="collage-grid">
+            <div class="collage-card">
+                <img src="images/traveltips.webp" alt="Travel Tips">
+                <div class="collage-overlay">
+                    <h3>Travel Tips</h3>
+                    <p>Essential advice for making your journey smooth and memorable. From packing hacks to cultural etiquette.</p>
+                </div>
+            </div>
+            <div class="collage-card">
+                <img src="images/wowlocations.webp" alt="Wow Locations">
+                <div class="collage-overlay">
+                    <h3>Wow Locations</h3>
+                    <p>Hidden gems and breathtaking spots that will leave you speechless. Discover places off the beaten path.</p>
+                </div>
+            </div>
+            <div class="collage-card">
+                <img src="images/cuisine.webp" alt="Cuisine">
+                <div class="collage-overlay">
+                    <h3>Local Cuisine</h3>
+                    <p>Savor authentic flavors from around the world. A culinary journey through diverse cultures.</p>
+                </div>
+            </div>
+            <div class="collage-card">
+                <img src="images/adventure.webp" alt="Adventure">
+                <div class="collage-overlay">
+                    <h3>Adventure Spots</h3>
+                    <p>For thrill-seekers and adrenaline junkies. Experience heart-pounding activities worldwide.</p>
+                </div>
+            </div>
+            <div class="collage-card">
+                <img src="images/culture.webp" alt="Culture">
+                <div class="collage-overlay">
+                    <h3>Cultural Heritage</h3>
+                    <p>Immerse yourself in rich histories and traditions. Witness the world's most fascinating cultures.</p>
+                </div>
+            </div>
+            <div class="collage-card">
+                <img src="images/relax.webp" alt="Relaxation">
+                <div class="collage-overlay">
+                    <h3>Relaxation</h3>
+                    <p>Unwind in serene paradises. Find your perfect escape for peace and tranquility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get the latest travel deals and destination guides</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email">
+                <button onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Flyover</h3>
+                <p>Your trusted partner for unforgettable journeys around the world.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="bookings.html">Bookings</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="services.html">Flight Booking</a></li>
+                    <li><a href="services.html">Hotel Reservations</a></li>
+                    <li><a href="services.html">Travel Packages</a></li>
+                    <li><a href="services.html">Tour Guides</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Flyover. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        const marquee = document.getElementById("marqueeContent");
+
+        // Duplicate content for seamless scroll
+        marquee.innerHTML += marquee.innerHTML;
+
+        let scrollAmount = 0;
+
+        function scrollMarquee() {
+            scrollAmount += 1; // speed (pixels per frame)
+            if (scrollAmount >= marquee.scrollWidth / 2) {
+                scrollAmount = 0;
+            }
+            marquee.style.transform = `translateX(-${scrollAmount}px)`;
+            requestAnimationFrame(scrollMarquee);
+        }
+
+        // Start scrolling
+        scrollMarquee();
+    </script>
+
+</body>
+</html>
